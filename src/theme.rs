@@ -19,7 +19,7 @@ const ASCII_BORDER: border::Set = border::Set {
 /// Everything the renderer needs to know about the terminal's capabilities.
 /// Chosen once at startup (`--ascii` → `Theme::ascii()`, default →
 /// `Theme::utf8()`); log *content* colors are the log's own and pass through
-/// in both modes — the theme governs only lucoa's chrome.
+/// in both modes — the theme governs only AzMultiLog's chrome.
 pub struct Theme {
     pub border_set: border::Set,
     /// Chrome accent (borders, titles, markers).

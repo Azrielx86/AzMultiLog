@@ -1,4 +1,4 @@
-# Lucoa — PRD
+# AzMultiLog — PRD
 
 Cross-platform (Win/macOS/Linux) TUI log viewer/analyzer. Replaces `tail -f` with tabbed, filterable, high-throughput live log viewing. Rust 2026.
 
@@ -81,7 +81,7 @@ Rules:
 | `q` / `Ctrl-C` | quit (flush exports) |
 
 ## CLI
-`lucoa [FILES...] [--buffer-lines N]` — each FILE opens a tab; no args opens empty UI with open-file prompt.
+`multilog [FILES...] [--buffer-lines N]` — each FILE opens a tab; no args opens empty UI with open-file prompt.
 
 ## Module map (`src/`)
 ```

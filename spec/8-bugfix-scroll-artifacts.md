@@ -13,10 +13,10 @@ ratatui renders by diffing the new frame buffer against what it *believes* is on
 Verified directly in ratatui 0.29 source (`buffer.rs::set_stringn`) that log *content* cannot cause this at the buffer level: any grapheme containing a control character, and any zero-width symbol, is filtered before reaching a cell. That ruled out the embedded-escapes theory and surfaced a separate fidelity bug (below).
 
 ### Root cause: the terminal scrolls itself
-lucoa never enabled **mouse capture**. Scrolling with the mouse wheel therefore goes to the *terminal*, not the app — conhost scrolls the window into scrollback, and other terminals shift the view — moving the whole rendered screen under ratatui's coordinate system. Every subsequent diff then paints onto shifted content: border cells get visually overwritten, and stale characters stay because ratatui's buffer thinks those cells are already correct. Mode-independent and intermittent, matching the report.
+AzMultiLog never enabled **mouse capture**. Scrolling with the mouse wheel therefore goes to the *terminal*, not the app — conhost scrolls the window into scrollback, and other terminals shift the view — moving the whole rendered screen under ratatui's coordinate system. Every subsequent diff then paints onto shifted content: border cells get visually overwritten, and stale characters stay because ratatui's buffer thinks those cells are already correct. Mode-independent and intermittent, matching the report.
 
 ### Secondary gap: no recovery path
-Even for desyncs lucoa can't prevent (e.g. emoji/ZWJ graphemes whose real terminal width differs from `unicode-width`'s math), there was no way to force a full repaint — an artifact, once painted, was permanent.
+Even for desyncs AzMultiLog can't prevent (e.g. emoji/ZWJ graphemes whose real terminal width differs from `unicode-width`'s math), there was no way to force a full repaint — an artifact, once painted, was permanent.
 
 ### Found along the way: tabs silently vanish
 Because ratatui drops control-char graphemes, a `\t` in a log line was silently discarded — columns jammed together (misalignment that can read as "characters in the wrong place"). Our `ansi.rs` deliberately passed tabs through; ratatui then ate them.
@@ -30,7 +30,7 @@ Because ratatui drops control-char graphemes, a `\t` in a log line was silently 
 ## Tests added (3 new; 50 total)
 - `ansi::tabs_expand_to_8_column_stops` — stop math at columns 0/1/8, style inheritance inside colored segments.
 - `tab::tab_lines_display_expanded_but_export_original` — display vs export split.
-- `ui::no_control_chars_reach_cells_and_tabs_render_expanded` — TestBackend invariant: no rendered cell contains a control character (the class of desync lucoa can prevent, now guarded against regression), and tab expansion is visible in the frame.
+- `ui::no_control_chars_reach_cells_and_tabs_render_expanded` — TestBackend invariant: no rendered cell contains a control character (the class of desync AzMultiLog can prevent, now guarded against regression), and tab expansion is visible in the frame.
 
 Mouse capture and `terminal.clear()` are terminal-side effects that headless tests can't observe; they were smoke-verified on the release binary.
 

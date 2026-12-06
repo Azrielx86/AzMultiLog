@@ -9,7 +9,7 @@ The core pipeline from PRD: `notify` watcher → reader task → line batches �
 ## Changes
 
 ### `Cargo.toml`
-- Crate renamed `Lucoa` → `lucoa` (Rust convention; PRD CLI section already says `lucoa`).
+- Crate renamed `Lucoa` → `lucoa` (Rust convention; PRD CLI section already says `lucoa`). Later renamed again to `azmultilog` (product name AzMultiLog, executable `multilog`).
 - Deps: `tokio` (rt-multi-thread, macros, sync, time, fs, io-util), `ratatui 0.29` + `crossterm 0.28` (single shared copy, verified with `cargo tree -i crossterm`; `event-stream` feature for async input), `notify 8`, `regex`, `anyhow`, `clap` (derive), `memchr`, `futures-util` (StreamExt for `EventStream`). Dev: `tempfile`. Release profile: thin LTO.
 
 ### `src/tab.rs`
@@ -41,7 +41,7 @@ The core pipeline from PRD: `notify` watcher → reader task → line batches �
 - Three-row layout: tabs bar / viewport / reversed status bar. Viewport renders only the last `height` lines (follow-tail). Status: path, buffered/total counts, FOLLOW/PAUSED, last error.
 
 ### `src/main.rs`
-- clap CLI: `lucoa [FILES...] [--buffer-lines N]`. `ratatui::init()`/`restore()` (init installs a panic hook that restores the terminal; restore also runs on the error path).
+- clap CLI: `multilog [FILES...] [--buffer-lines N]`. `ratatui::init()`/`restore()` (init installs a panic hook that restores the terminal; restore also runs on the error path).
 
 ### `examples/loggen.rs`
 - Load generator for verification: `loggen <path> [--rate N] [--total N] [--width N]`. Appends synthetic `INFO/WARN/ERROR` lines with a BufWriter, flushing every 20 ms tick. PowerShell loops are too slow and BOM-prone for rate testing.

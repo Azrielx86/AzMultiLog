@@ -1,8 +1,12 @@
 [package]
-name = "lucoa"
+name = "azmultilog"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
+
+[[bin]]
+name = "multilog"
+path = "src/main.rs"
 
 [lints.rust]
 unsafe_code = "forbid"

@@ -1,4 +1,4 @@
-//! Load generator for testing lucoa: appends synthetic log lines to a file.
+//! Load generator for testing AzMultiLog: appends synthetic log lines to a file.
 //!
 //! cargo run --release --example loggen -- tmp.log --rate 1000
 //! cargo run --release --example loggen -- big.log --total 20000000 --width 100

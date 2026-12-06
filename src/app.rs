@@ -1213,7 +1213,7 @@ fn set_clipboard_text(text: &str) -> anyhow::Result<()> {
 
 #[cfg(test)]
 fn set_clipboard_text(text: &str) -> anyhow::Result<()> {
-    if text == "__lucoa_clipboard_failure__" {
+    if text == "__azmultilog_clipboard_failure__" {
         anyhow::bail!("test clipboard failure");
     }
     Ok(())
@@ -1706,7 +1706,7 @@ mod tests {
         assert!(matches!(app.input, InputMode::Normal));
         assert_eq!(app.status_msg.as_deref(), Some("copied 2 lines"));
 
-        let (mut app, _dir) = app_with_lines(vec![b"__lucoa_clipboard_failure__".as_ref()]);
+        let (mut app, _dir) = app_with_lines(vec![b"__azmultilog_clipboard_failure__".as_ref()]);
         app.handle_key(KeyEvent::new(KeyCode::Char('V'), KeyModifiers::SHIFT));
         app.handle_key(KeyEvent::new(KeyCode::Char('y'), KeyModifiers::NONE));
         assert!(

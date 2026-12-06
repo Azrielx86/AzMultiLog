@@ -91,7 +91,7 @@ fn normalize_entries(entries: Vec<PathBuf>) -> Vec<PathBuf> {
 
 #[cfg(not(test))]
 fn history_path() -> Option<PathBuf> {
-    if let Some(dir) = std::env::var_os("LUCOA_STATE_DIR") {
+    if let Some(dir) = std::env::var_os("AZMULTILOG_STATE_DIR") {
         return Some(PathBuf::from(dir).join("open-history"));
     }
 
@@ -99,7 +99,7 @@ fn history_path() -> Option<PathBuf> {
     {
         std::env::var_os("APPDATA")
             .map(PathBuf::from)
-            .map(|p| p.join("lucoa").join("open-history"))
+            .map(|p| p.join("azmultilog").join("open-history"))
     }
 
     #[cfg(target_os = "macos")]
@@ -107,7 +107,7 @@ fn history_path() -> Option<PathBuf> {
         std::env::var_os("HOME").map(PathBuf::from).map(|p| {
             p.join("Library")
                 .join("Application Support")
-                .join("lucoa")
+                .join("azmultilog")
                 .join("open-history")
         })
     }
@@ -121,7 +121,7 @@ fn history_path() -> Option<PathBuf> {
                     .map(PathBuf::from)
                     .map(|home| home.join(".local").join("state"))
             })
-            .map(|p| p.join("lucoa").join("open-history"))
+            .map(|p| p.join("azmultilog").join("open-history"))
     }
 }
 

@@ -38,6 +38,6 @@ Instead, ~150 lines in-house: one tokenizer feeds both `strip()` (ingest: plain 
 - 47 unit/integration tests (17 new), clippy clean, both modes launch-verified on the release binary.
 
 ## Notes / accepted limits
-- Content colors pass through in ASCII mode too: SGR-16 codes are what a legacy-terminal log contains; the `--ascii` restriction governs lucoa's own chrome (RGB/Unicode never originate from lucoa there). A colored log's 256/RGB codes are re-emitted as-is — on a terminal that can't show them, that's the log's problem, faithfully reproduced.
+- Content colors pass through in ASCII mode too: SGR-16 codes are what a legacy-terminal log contains; the `--ascii` restriction governs AzMultiLog's own chrome (RGB/Unicode never originate from AzMultiLog there). A colored log's 256/RGB codes are re-emitted as-is — on a terminal that can't show them, that's the log's problem, faithfully reproduced.
 - `raw` costs one extra `Arc<str>` per *colored* line only; uncolored lines pay a single byte-scan.
 - Match count/status semantics unchanged; this iteration touched presentation and the `Line` decode layer only.

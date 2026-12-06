@@ -77,7 +77,7 @@ pub fn draw(f: &mut Frame, app: &App) {
         .tabs
         .get(app.active)
         .map(|t| format!(" {} ", t.state.path.display()))
-        .unwrap_or_else(|| String::from(" lucoa "));
+        .unwrap_or_else(|| String::from(" AzMultiLog "));
     let block = Block::bordered()
         .border_set(theme.border_set)
         .border_style(theme.chrome)

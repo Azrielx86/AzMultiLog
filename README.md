@@ -1,4 +1,4 @@
-# lucoa
+# AzMultiLog
 
 Cross-platform TUI log viewer — a tabbed, filterable, high-throughput `tail -f`.
 
@@ -14,7 +14,7 @@ Cross-platform TUI log viewer — a tabbed, filterable, high-throughput `tail -f
 ## Usage
 
 ```
-lucoa [FILES...] [--buffer-lines N] [--ascii]
+multilog [FILES...] [--buffer-lines N] [--ascii]
 ```
 
 Each `FILE` opens in a tab. With no arguments, an empty UI opens — press `o` to open a file (paths pasted from Explorer's "Copy as path", quotes included, work as-is). In the open-file prompt, `Tab` completes paths from the filesystem; hidden files only appear when the current filename fragment starts with `.`. Use `--ascii` on terminals that garble Unicode box-drawing characters or lack RGB color support.
@@ -41,7 +41,7 @@ Long lines are truncated at the viewport edge by default — scroll them with `�
 | `Ctrl-L` | force full repaint |
 | `q` / `Ctrl-C` | quit (flushes exports) |
 
-lucoa captures the mouse (for wheel scrolling and to keep the terminal from scrolling underneath the UI) — to select text in the terminal, hold `Shift` while dragging.
+AzMultiLog captures the mouse (for wheel scrolling and to keep the terminal from scrolling underneath the UI) — to select text in the terminal, hold `Shift` while dragging.
 
 The status bar shows: file | view mode | filter | buffered/total lines | match count | ingest rate | export state | FOLLOW/PAUSED, plus any error (e.g. an invalid regex, which keeps the previous filter active).
 
@@ -53,7 +53,7 @@ A `*` on a tab title marks new matches (or new lines, when no filter is set) tha
 
 **Leftover or misplaced characters after heavy output or exotic emoji.** Press `Ctrl-L` to force a full repaint.
 
-**Lines appear late or not at all while the writing app is running.** lucoa detects appends both by OS file events and by a fallback heartbeat that checks the file directly (50 ms, relaxing to 250 ms when the file is quiet), so it shows new data as soon as it physically reaches the file. If lines still lag, the writing application is buffering internally and hasn't written the bytes out yet — verify with `Get-Content <file> -Tail 5` (Windows) or `tail <file>`: if they don't show the lines either, the data simply isn't in the file yet, and no viewer can display it.
+**Lines appear late or not at all while the writing app is running.** AzMultiLog detects appends both by OS file events and by a fallback heartbeat that checks the file directly (50 ms, relaxing to 250 ms when the file is quiet), so it shows new data as soon as it physically reaches the file. If lines still lag, the writing application is buffering internally and hasn't written the bytes out yet — verify with `Get-Content <file> -Tail 5` (Windows) or `tail <file>`: if they don't show the lines either, the data simply isn't in the file yet, and no viewer can display it.
 
 ## Development
 

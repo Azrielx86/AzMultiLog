@@ -30,7 +30,7 @@ Repro (in-tree test): tab tailing a file; a single writer handle held open acros
 
 This was called out as a risk in the original plan and in `spec/1` ("validate the <100 ms parity check early") — the validation happened via handle-closing writers, which masked it.
 
-### Adjacent causes with the same symptom (documented, not lucoa bugs)
+### Adjacent causes with the same symptom (documented, not AzMultiLog bugs)
 - Writer buffers in user space and rarely flushes → the bytes aren't in the file yet; nothing can display them. (Verify with `Get-Content -Tail`.)
 - Files on SMB/network shares: RDCW is unreliable there even for well-behaved writers.
 - Memory-mapped log writers: no RDCW events until unmap/flush.
@@ -64,12 +64,12 @@ Un-ignore `append_latency_with_persistent_writer_handle`. Keep the PRD-derived a
 - Full suite + the two new/un-ignored tests.
 - Re-run both `--ignored` perf tests: ingest ≥ 500k lines/s and 2 GB open < 1 s must not regress (heartbeat must not interfere with drain throughput).
 - Idle CPU: run release build tailing 3 idle files for a minute, confirm ~0% in Task Manager (validates the 50 ms heartbeat is invisible).
-- Manual: `lucoa test.log` + `loggen test.log --rate 2` (sparse writes, persistent handle) — lines must appear instantly.
+- Manual: `multilog test.log` + `loggen test.log --rate 2` (sparse writes, persistent handle) — lines must appear instantly.
 
 ### 5. Documentation updates (same change set)
 - This file: status → fixed, measured latencies.
 - `spec/0-engineering-standards.md`: amend "event-driven, never poll" with the justified heartbeat exception and its reasoning.
-- `README.md`: troubleshooting section — if lines still lag, the writer isn't flushing its own buffers (verify with `Get-Content -Tail`); lucoa can only show bytes that reach the file.
+- `README.md`: troubleshooting section — if lines still lag, the writer isn't flushing its own buffers (verify with `Get-Content -Tail`); AzMultiLog can only show bytes that reach the file.
 
 ### Files touched
 - `src/watcher.rs` — reader loop select + quiet-handle refresh + tests (~30 lines)
@@ -85,7 +85,7 @@ Un-ignore `append_latency_with_persistent_writer_handle`. Keep the PRD-derived a
 
 1. **Heartbeat fallback**, as planned (§1) plus an **adaptive cadence** the plan didn't call for: the first idle-CPU measurement showed a fixed 50 ms heartbeat costs ~0.14 %/tab, so after `IDLE_AFTER_TICKS` (20) consecutive no-event/no-data heartbeats (~1 s) the cadence stretches to `HEARTBEAT_IDLE` (250 ms); any event or data snaps back to 50 ms. The notify event path is untouched, so well-behaved writers always get instant latency; only event-less writers resuming after >1 s idle can see up to ~250 ms on their first line, then 50 ms again.
 2. **Quiet-handle refresh** (§2): while idle, the handle is dropped every 4th idle tick (~1 s); the reopen path picks up event-less delete+recreate rotation.
-3. **Second bug found and fixed by the new rotation test** — `replace_pending`: the PRD's `len < offset` reset misses a recreated file that grew *past* the old offset before the reader stats it (the test caught lucoa emitting `"h-0"` — a mid-line tail of `"fresh-0"` read from the stale offset). Create/Remove/Rename events now mark the state `replace_pending`; the next *successful* open resets `offset = 0` and clears `partial`. Transient I/O-error reopens don't set the flag, so a healthy file never gets re-read. This also removes the "rotated file grows fast past old offset" race that M1 had accepted as rare.
+3. **Second bug found and fixed by the new rotation test** — `replace_pending`: the PRD's `len < offset` reset misses a recreated file that grew *past* the old offset before the reader stats it (the test caught AzMultiLog emitting `"h-0"` — a mid-line tail of `"fresh-0"` read from the stale offset). Create/Remove/Rename events now mark the state `replace_pending`; the next *successful* open resets `offset = 0` and clears `partial`. Transient I/O-error reopens don't set the flag, so a healthy file never gets re-read. This also removes the "rotated file grows fast past old offset" race that M1 had accepted as rare.
 
 ## Measured results (release, this machine)
 

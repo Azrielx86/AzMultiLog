@@ -16,7 +16,7 @@ use std::path::PathBuf;
 
 /// Tabbed TUI log tailer: filter, highlight, and export live logs.
 #[derive(Parser)]
-#[command(name = "lucoa", version)]
+#[command(name = "multilog", version)]
 struct Cli {
     /// Files to tail; each opens in its own tab
     files: Vec<PathBuf>,
